@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des Présences</title>
+    <link rel="stylesheet" href="ancien_liste_style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>Historique des Présences</h1>
+        <div class="actions">
+            <button class="export-btn" onclick="exporterCSV()">📥 Exporter CSV</button>
+            <button class="back-btn" onclick="history.back()">← Retour</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="search" placeholder="🔍 Rechercher par matricule..." onkeyup="rechercher()">
+        </div>
+
+        <div class="liste">
+            <table id="historique">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Matricule</th>
+                        <th>Date</th>
+                        <th>Heure</th>
+                    </tr>
+                </thead>
+                <tbody id="historique-tbody">
+                </tbody>
+            </table>
+            <p id="empty-message" style="text-align: center; color: #999; margin-top: 20px;"></p>
+        </div>
+    </div>
+
+    <script src="ancien_liste_script.js"></script>
+</body>
+</html>

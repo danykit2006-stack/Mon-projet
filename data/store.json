@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "u_mpqqc21u4on",
+      "role": "professor",
+      "username": "prof1",
+      "email": "prof1@example.com",
+      "promotion": "",
+      "cours": "",
+      "password": "fcf730b6d95236ecd3c9fc2d92d7b6b2bb061514961aec041d6c7a7192f592e4"
+    }
+  ],
+  "presences": [
+    {
+      "id": "p_mpqqcqxem1",
+      "nom": "",
+      "prenom": "",
+      "matricule": "S12345",
+      "date": "2026-05-29",
+      "heure": "10:39:13"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s_mpqqcf3v33p",
+      "token": "tkn_mpqqcf3v4x9",
+      "userId": "u_mpqqc21u4on",
+      "createdAt": 1780047538555
+    }
+  ]
+}

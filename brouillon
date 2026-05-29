@@ -1,0 +1,144 @@
+
+// Elements 
+const modeButton = document.querySelector(".mode");
+const description = document.querySelector(".student-description");
+const form = document.getElementById("signup-form");
+const professorFields = [
+    document.getElementById("username"),
+    document.getElementById("email")
+];
+const studentFields = [
+    document.getElementById("nom"),
+    document.getElementById("post-nom"),
+    document.getElementById("matricule")
+];
+
+function updateFieldState(isStudentMode) {
+    professorFields.forEach(field => {
+        if (!field) return;
+        field.disabled = isStudentMode;
+        field.required = !isStudentMode;
+    });
+    studentFields.forEach(field => {
+        if (!field) return;
+        field.disabled = !isStudentMode;
+        field.required = isStudentMode;
+    });
+}
+
+if (form) {
+    form.setAttribute("novalidate", "");
+}
+
+if (modeButton) {
+    modeButton.addEventListener("click", function() {
+        document.body.classList.toggle("student-mode");
+        const isStudent = document.body.classList.contains("student-mode");
+        updateFieldState(isStudent);
+
+        if (isStudent) {
+            modeButton.textContent = "Mode étudiant";
+            document.body.style.backgroundImage = 'url("background_1.jpeg")';
+            if (description) {
+                description.style.display = "block";
+            }
+        } else {
+            modeButton.textContent = "Mode professeur";
+            document.body.style.backgroundImage = 'url("image.jpeg")';
+            if (description) {
+                description.style.display = "none";
+            }
+        }
+    });
+}
+
+updateFieldState(document.body.classList.contains("student-mode"));
+
+if (form) {
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const isStudentMode = document.body.classList.contains("student-mode");
+
+    let username, email, nom, postNom, matricule, password, promotion, cours;
+
+    if (isStudentMode) {
+        nom = document.getElementById("nom").value.trim();
+        postNom = document.getElementById("post-nom").value.trim();
+        matricule = document.getElementById("matricule").value.trim();
+        password = document.getElementById("password").value.trim();
+        promotion = document.getElementById("promotion-academique").value.trim();
+        cours = document.getElementById("cours").value.trim();
+
+        // For student, use matricule as unique identifier
+        if (!nom || !postNom || !matricule || !password) {
+            alert("Veuillez remplir tous les champs requis.");
+            return;
+        }
+    } else {
+        username = document.getElementById("username").value.trim();
+        email = document.getElementById("email").value.trim();
+        password = document.getElementById("password").value.trim();
+        promotion = document.getElementById("promotion-academique").value.trim();
+        cours = document.getElementById("cours").value.trim();
+
+        if (!username || !email || !password) {
+            alert("Veuillez remplir tous les champs requis.");
+            return;
+        }
+    }
+
+    // Récupérer les comptes existants
+    let comptes = JSON.parse(localStorage.getItem("comptes")) || [];
+
+    // Vérifier si le compte existe déjà
+    let compteExiste;
+    if (isStudentMode) {
+        compteExiste = comptes.some(c => c.matricule === matricule);
+    } else {
+        compteExiste = comptes.some(c => 
+            c.username && c.username.toLowerCase() === username.toLowerCase() || 
+            c.email && c.email.toLowerCase() === email.toLowerCase()
+        );
+    }
+
+    if (compteExiste) {
+        // Le compte existe, rediriger vers la page de connexion
+        window.location.href = "page_de_connexion.html";
+        return;
+    }
+
+    // Le compte n'existe pas, le créer et rediriger selon le rôle
+    let nouvelUtilisateur;
+    if (isStudentMode) {
+        nouvelUtilisateur = { nom, postNom, matricule, password, promotion, cours, role: "student" };
+        comptes.push(nouvelUtilisateur);
+    } else {
+        nouvelUtilisateur = { username, email, password, promotion, cours, role: "professor" };
+        comptes.push(nouvelUtilisateur);
+    }
+    localStorage.setItem("comptes", JSON.stringify(comptes));
+    sessionStorage.setItem("utilisateurConnecte", JSON.stringify(nouvelUtilisateur));
+    if (isStudentMode) {
+        window.location.href = "code_qr.html";
+    } else {
+        window.location.href = "page_principale.html";
+    }
+    });
+}
+// 
+function pass() {
+    const passwordInput = document.getElementById("password");
+    const toggleIcon = document.querySelector(".toggle-password i");
+    if (!passwordInput || !toggleIcon) return;
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        toggleIcon.classList.remove("fa-eye-slash");
+        toggleIcon.classList.add("fa-eye");
+    } else {
+        passwordInput.type = "password";
+        toggleIcon.classList.remove("fa-eye");
+        toggleIcon.classList.add("fa-eye-slash");
+    }
+}

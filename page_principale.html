@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="page_principale_style.css">
+    <title>Gestionnaire de présence</title>
+</head>
+<body>
+<div id="user-info" class="user-info">
+    <p><strong>Utilisateur:</strong> <span id="username-display"></span></p>
+    <p><strong>Promotion:</strong> <span id="promotion-display"></span></p>
+    <p><strong>Cours:</strong> <span id="cours-display"></span></p>
+    <button class="deconnected" onclick="history.back()">se deconnecter</button>
+    <button class="action-btn" onclick="sauvegarder()"> Sauvegarder</button>
+    <button class="action-btn" onclick="goToPalmarès()"> Palmarès</button>
+    <button class="action-btn" onclick="goToAncienListe()"> Ancien liste</button>
+</div>
+<section class="container">
+ <h2>Ajouter présence</h2>
+ <input class="recherche-btn" id="recherche" placeholder="Rechercher par matricule..." onkeyup="rechercher()">
+ <section class="ajouter-presence">
+    <input class="Nom-btn" id="nom" placeholder="Nom">
+    <input class="prenom-btn" id="prenom" placeholder="Prénom">
+    <input class="matricule-btn" id="matricule" placeholder="Matricule"> 
+ </section>
+ <button class="action-btn" onclick="startScanner()">Scanner QR</button>
+ <div id="reader" style="width:320px; margin-top:10px;"></div>
+ <button class="ajouter-btn" onclick="ajouter()">Ajouter</button>
+ <h2>Liste de présences</h2>
+ 
+</script>
+  <p id="message"></p>
+  <h2 id="jour" class="jour"></h2>
+  
+<script>
+const jours = [
+  "Dimanche", "Lundi", "Mardi",
+  "Mercredi", "Jeudi", "Vendredi", "Samedi"
+];
+
+const aujourdHui = new Date();
+const jourActuel = jours[aujourdHui.getDay()];
+
+document.getElementById("jour").textContent = jourActuel;
+</script>
+ <section class="liste">
+   <table id="liste">
+       <thead>
+           <tr>
+               <th>Nom</th>
+               <th>Prénom</th>
+               <th>Matricule</th>
+               <th>Date</th>
+               <th>Action</th>
+           </tr>
+       </thead>
+       <tbody id="liste-tbody">
+       </tbody>
+   </table>
+ </section>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
+  <script src="page_principale_scripte.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Mogra&family=Rubik+Storm&family=Sekuya&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-image: url("image3.png");
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(134, 131, 131, 0.621);
+    background-blend-mode: darken;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.user-info {
+    width: min(800px, calc(100% - 40px));
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    color: #333;
+    font-size: 16px;
+}
+
+.user-info p {
+    margin: 5px 0;
+}
+
+.container {
+    width: min(800px, calc(100% - 40px));
+    padding: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h2 {
+    font-family: "Sekuya", system-ui;
+    color: #d8894d;
+    margin: 0 0 15px 0;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e9a570;
+    border-radius: 8px;
+    outline: none;
+    background-color: #f0cdb3;
+    font-size: 16px;
+}
+
+.recherche-btn {
+    width: 100%;
+    max-width: 400px;
+    align-self: center;
+}
+
+.ajouter-presence {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    background: rgba(126, 63, 150, 0.1);
+    border-radius: 10px;
+}
+
+.Nom-btn, .prenom-btn, .matricule-btn {
+    width: 100%;
+}
+
+.ajouter-btn {
+    padding: 12px 20px;
+    background-color: #d8894d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+    align-self: center;
+    min-width: 120px;
+}
+.jour {
+  text-align: left;
+  margin: 0px;
+}
+.ajouter-btn:hover {
+    background-color: #d8894d;
+}
+.deconnected {
+  background-color: #d8894d;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.deconnected:hover {
+  background-color: #c07a42;
+}
+
+.action-btn {
+  background-color: #d8894d;
+  color: white;
+  padding: 8px 16px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+  background-color: #c07a42;
+}
+
+.liste {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#liste {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#liste thead {
+    background-color: #d8894d;
+    color: white;
+}
+
+#liste th {
+    padding: 15px 20px;
+    text-align: left;
+    font-family: "Mogra", system-ui;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#liste tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s ease;
+}
+
+#liste tbody tr:hover {
+    background-color: rgba(231, 144, 68, 0.975);
+}
+
+#liste td {
+    padding: 15px 20px;
+    font-family: "Mogra", system-ui;
+    color: #333;
+    font-size: 16px;
+}
+
+#liste button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+#liste button:hover {
+    background-color: #c82333;
+}
+
+@media (max-width: 768px) {
+    #liste {
+        font-size: 14px;
+    }
+
+    #liste th, #liste td {
+        padding: 10px 12px;
+    }
+
+    #liste button {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+#message {
+    text-align: center;
+    color: #7e3f96;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .ajouter-presence {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .liste li {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .liste li button {
+        align-self: flex-end;
+    }
+}

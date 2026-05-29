@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palmarès de Présence</title>
+    <link rel="stylesheet" href="palmarès_style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1> Palmarès de Présence</h1>
+        <button class="back-btn" onclick="history.back()">← Retour</button>
+    </div>
+
+    <div class="container">
+        <div class="stats-section">
+            <h2> Statistiques Générales</h2>
+            <p>Total d'étudiants différents: <strong id="total-students">0</strong></p>
+            <p>Total de présences enregistrées: <strong id="total-presences">0</strong></p>
+        </div>
+
+        <div class="ranking-container">
+            <div class="ranking-box">
+                <h2>Top 10 - Plus Assidus</h2>
+                <table id="top-assidus">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Nom & Prénom</th>
+                            <th>Matricule</th>
+                            <th>Présences</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-assidus-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ranking-box">
+                <h2> Top 10 - Moins Assidus</h2>
+                <table id="top-moins-assidus">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Nom & Prénom</th>
+                            <th>Matricule</th>
+                            <th>Présences</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-moins-assidus-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ranking-box full-width">
+                <h2> Étudiants Jamais Présents</h2>
+                <table id="absent-students">
+                    <thead>
+                        <tr>
+                            <th>Nom & Prénom</th>
+                            <th>Matricule</th>
+                        </tr>
+                    </thead>
+                    <tbody id="absent-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="palmarès_script.js"></script>
+</body>
+</html>

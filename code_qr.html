@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Code QR</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        #qrcode {
+            margin: 20px 0;
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="btn">Imprimer</button>
+        <h1>Votre Code QR Unique</h1>
+        <div id="qrcode"></div>
+        <div class="info" id="user-info"></div>
+        <p>Utilisez ce code QR pour marquer votre présence.</p>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        
+        function prints() {
+            let button = document.getElementById("btn");
+            button.onclick = window.print;
+            
+            
+        }
+        // Vérifier si l'utilisateur est connecté
+        const utilisateur = JSON.parse(sessionStorage.getItem("utilisateurConnecte"));
+        if (!utilisateur) {
+            window.location.href = "page_de_connexion.html";
+        } else if (utilisateur.role !== "student") {
+            window.location.href = "page_principale.html";
+        } else {
+            // Générer le code QR basé sur les informations de l'utilisateur
+            let qrText;
+            let infoText;
+            if (utilisateur.role === "student") {
+                qrText = utilisateur.matricule;
+                infoText = `Étudiant: ${utilisateur.nom} ${utilisateur.postNom}<br>Matricule: ${utilisateur.matricule}`;
+            } else {
+                qrText = utilisateur.username || utilisateur.email;
+                infoText = `Professeur: ${utilisateur.username || utilisateur.email}`;
+            }
+
+            // Créer le QR code
+            new QRCode(document.getElementById("qrcode"), {
+                text: qrText,
+                width: 256,
+                height: 256
+            });
+
+            // Afficher les informations
+            document.getElementById("user-info").innerHTML = infoText;
+        }
+    </script>
+</body>
+</html>

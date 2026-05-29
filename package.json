@@ -1,0 +1,9 @@
+{
+  "name": "projet_1",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.2"
+  }
+}
